@@ -1,0 +1,43 @@
+# AI / Agent skills
+# AI / Agent skills
+.agents/skills
+
+# Python & FastAPI backend
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+backend/venv/
+backend/bin/
+backend/downloads/
+*.mp3
+
+# Next.js / Node (frontend also has its own .gitignore)
+.next/
+node_modules/
+
+# Environment & OS
+.env*
+.DS_Store
+Thumbs.db
+
+# Python & FastAPI backend
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+backend/venv/
+backend/bin/
+backend/downloads/
+*.mp3
+
+# Next.js / Node (frontend also has its own .gitignore)
+.next/
+node_modules/
+
+# Environment & OS
+.env*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,128 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  /* 1. Primitive Tokens */
+  --palette-cream-50: #faf8f5;
+  --palette-cream-100: #f3efe9;
+  --palette-white: #ffffff;
+  --palette-stone-200: #e7e2da;
+  --palette-stone-400: #a8a29e;
+  --palette-stone-600: #57534e;
+  --palette-zinc-900: #18181b;
+  --palette-orange-500: #f97316;
+  --palette-orange-600: #ea580c;
+  --palette-orange-50: #fff7ed;
+  --palette-emerald-600: #059669;
+  --palette-emerald-50: #ecfdf5;
+  --palette-red-600: #dc2626;
+  --palette-red-50: #fef2f2;
+
+  /* 2. Semantic Tokens */
+  --bg-canvas: var(--palette-cream-50);
+  --bg-surface: var(--palette-white);
+  --bg-subtle: var(--palette-cream-100);
+  --text-primary: var(--palette-zinc-900);
+  --text-secondary: var(--palette-stone-600);
+  --text-muted: var(--palette-stone-400);
+  --border-default: var(--palette-stone-200);
+  --accent-primary: var(--palette-orange-500);
+  --accent-primary-hover: var(--palette-orange-600);
+  --accent-soft: var(--palette-orange-50);
+  --status-success: var(--palette-emerald-600);
+  --status-success-bg: var(--palette-emerald-50);
+  --status-error: var(--palette-red-600);
+  --status-error-bg: var(--palette-red-50);
+
+  /* 3. Component Tokens */
+  --card-radius: 20px;
+  --card-shadow:
+    0 1px 2px rgba(24, 24, 27, 0.04),
+    0 12px 32px -8px rgba(24, 24, 27, 0.07),
+    inset 0 -2px 0 rgba(24, 24, 27, 0.03);
+  --btn-shadow:
+    0 2px 6px -1px rgba(249, 115, 22, 0.28),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  box-shadow: var(--btn-shadow);
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+@keyframes eq-pulse {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eq-pulse 0.85s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: eq-pulse 0.65s ease-in-out 0.15s infinite;
+}
+.animate-eq-3 {
+  animation: eq-pulse 0.9s ease-in-out 0.3s infinite;
+}
+.animate-eq-4 {
+  animation: eq-pulse 0.72s ease-in-out 0.1s infinite;
+}
+.animate-eq-5 {
+  animation: eq-pulse 0.8s ease-in-out 0.25s infinite;
+}
+
+@keyframes progress-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.animate-sweep {
+  animation: progress-sweep 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3,
+  .animate-eq-4,
+  .animate-eq-5,
+  .animate-sweep {
+    animation: none;
+  }
+  .btn-primary:hover:not(:disabled),
+  .btn-primary:active:not(:disabled) {
+    transform: none;
+  }
+}
