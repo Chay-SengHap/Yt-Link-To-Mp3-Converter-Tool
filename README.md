@@ -7,6 +7,7 @@ A fast, modern YouTube to MP3 audio converter built with **Next.js 16** (App Rou
 ## 🚀 Features
 
 - **Instant Metadata Extraction:** Fetches video thumbnail, title, channel, and duration without downloading.
+- **Batch JSON → ZIP:** Drag & drop a `.json` file of YouTube links, validate & deduplicate by video ID, track live conversion progress, and download all MP3s in one `.zip` archive (with `_report.txt`).
 - **High-Quality MP3 Audio:** Supports 128 kbps, 192 kbps, 256 kbps, and 320 kbps.
 - **Embedded In-App Player:** Preview the converted audio directly in your browser before or after downloading.
 - **Stateless & Clean:** Temporary audio files are managed automatically.
