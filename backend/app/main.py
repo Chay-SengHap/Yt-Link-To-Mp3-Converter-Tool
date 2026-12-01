@@ -1,4 +1,5 @@
 import asyncio
+import os
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -37,9 +38,16 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="YouTube to MP3 Converter API", version="1.1.0", lifespan=lifespan)
 
+default_origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
+extra_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("CORS_ORIGINS", "").split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=list(dict.fromkeys([*default_origins, *extra_origins])),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

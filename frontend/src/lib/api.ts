@@ -1,5 +1,6 @@
 export const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000";
+  process.env.NEXT_PUBLIC_BACKEND_URL?.replace(/\/+$/, "") ||
+  "http://127.0.0.1:8000";
 
 export const QUALITIES = [
   { value: "128", label: "128k" },
